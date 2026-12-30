@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Gestão de contratos: vencimentos, aviso prévio, renovações, aditivos, reajustes e PDFs num só lugar." />
+    <meta name="theme-color" content="#f7f4ee" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Gestão de contratos</title>
+  </head>
+  <body data-state="carregando">
+    <header class="top">
+      <div class="top__brand"><img src="/favicon.svg" alt="" width="34" height="34" /><h1>Gestão de contratos</h1></div>
+      <div class="top__actions">
+        <button type="button" class="btn btn--ghost" id="dl-ics">Calendário (.ics)</button>
+        <button type="button" class="btn btn--ghost" id="dl-csv">Planilha (CSV)</button>
+        <button type="button" class="btn" id="new">+ Novo contrato</button>
+      </div>
+    </header>
+
+    <form class="keybar" id="keybar" hidden>
+      <label>Chave de acesso <input type="password" id="key" autocomplete="current-password" required /></label>
+      <button class="btn">Entrar</button>
+      <span class="muted" id="key-msg"></span>
+    </form>
+
+    <main class="main" id="main">
+      <section class="tiles" id="tiles" aria-label="Resumo"></section>
+      <section class="alerts-box" aria-labelledby="alerts-title">
+        <h2 id="alerts-title">Precisa de atenção</h2>
+        <ol class="alerts" id="alerts"></ol>
+      </section>
+      <section class="list-box" aria-labelledby="list-title">
+        <div class="filters">
+          <h2 id="list-title">Contratos</h2>
+          <input type="search" id="q" placeholder="Buscar por número, objeto, parte ou responsável" aria-label="Buscar" />
+          <select id="f-status" aria-label="Situação">
+            <option value="ativos">Ativos</option>
+            <option value="">Todos</option>
+            <option value="vigente">Vigentes</option>
+            <option value="vencendo">Vencendo</option>
+            <option value="renovar">Renovação a registrar</option>
+            <option value="vencido">Vencidos</option>
+            <option value="futuro">Ainda não começaram</option>
+            <option value="encerrado">Encerrados</option>
+          </select>
+          <select id="f-kind" aria-label="Tipo">
+            <option value="">Receitas e despesas</option>
+            <option value="receita">Receitas (clientes)</option>
+            <option value="despesa">Despesas (fornecedores)</option>
+          </select>
+        </div>
+        <div class="scroll"><table class="tbl" id="table"></table></div>
+      </section>
+    </main>
+
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="drawer" id="drawer" hidden aria-labelledby="d-title" role="dialog" aria-modal="true">
+      <div class="drawer__head">
+        <h2 id="d-title"></h2>
+        <button type="button" class="icon" id="d-close" aria-label="Fechar">×</button>
+      </div>
+      <div class="drawer__body" id="d-body"></div>
+    </aside>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

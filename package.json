@@ -1,0 +1,29 @@
+{
+  "name": "contract-manager",
+  "version": "1.0.0",
+  "description": "Gestão de contratos: cadastro com CPF/CNPJ validado, situação (vigente, vencendo, vencido), aviso prévio e renovação automática, aditivos e reajustes com histórico, PDFs anexos, alertas, receita e despesa mensal, planilha CSV e calendário .ics. Node.js e SQLite sem dependências de produção.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "demo": "node scripts/demo.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "author": "NullVulp",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1"
+  },
+  "devDependencies": {
+    "jsdom": "^31.1.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
