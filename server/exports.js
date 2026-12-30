@@ -46,6 +46,6 @@ export function contractsIcs(list, { stamp = new Date(), host = 'gestao-de-contr
     if (c.autoRenew && c.noticeDays > 0) add('aviso', c.noticeDeadline, `Último dia de aviso prévio: ${c.number}`, `Para não renovar ${c.title}, avise ${c.partyName} até hoje.`);
     if (c.nextAdjustment) add(`reajuste-${c.nextAdjustment}`, c.nextAdjustment, `Reajuste ${c.adjustmentIndex}: ${c.number}`, `${c.title} — aniversário do contrato.`);
   }
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NullVulp//Gestao de contratos//PT-BR', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Contratos', ...events.flat(), 'END:VCALENDAR'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CodeWhispering//Gestao de contratos//PT-BR', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Contratos', ...events.flat(), 'END:VCALENDAR'];
   return `${lines.map(fold).join('\r\n')}\r\n`;
 }

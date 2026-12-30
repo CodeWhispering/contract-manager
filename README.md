@@ -2,7 +2,7 @@
 
 # Gestão de contratos
 
-[![Testes](https://github.com/NullVulp/contract-manager/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/contract-manager/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/contract-manager/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/contract-manager/actions/workflows/testes.yml)
 
 Controle dos contratos com clientes e fornecedores num só lugar:
 - quando vence cada contrato;
